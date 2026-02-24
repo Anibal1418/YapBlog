@@ -1,0 +1,33 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\munoz\\OneDrive\\Documentos\\UNIBE\\YapBlog\\YapBlogApi\\wwwroot\\app.js",
+      "PackagePath": "staticwebassets\\app.js"
+    },
+    {
+      "Id": "C:\\Users\\munoz\\OneDrive\\Documentos\\UNIBE\\YapBlog\\YapBlogApi\\wwwroot\\index.html",
+      "PackagePath": "staticwebassets\\index.html"
+    },
+    {
+      "Id": "C:\\Users\\munoz\\OneDrive\\Documentos\\UNIBE\\YapBlog\\YapBlogApi\\wwwroot\\style.css",
+      "PackagePath": "staticwebassets\\style.css"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.YapBlogApi.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.YapBlogApi.props",
+      "PackagePath": "build\\YapBlogApi.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.YapBlogApi.props",
+      "PackagePath": "buildMultiTargeting\\YapBlogApi.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.YapBlogApi.props",
+      "PackagePath": "buildTransitive\\YapBlogApi.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

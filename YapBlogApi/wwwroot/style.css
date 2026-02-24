@@ -1,0 +1,160 @@
+:root {
+    --primary-blue: #003366;
+    --accent-gold: #D4AF37;
+    --accent-gold-light: #F4E5B2;
+    --soft-white: #FCFCFC;
+    --text-dark: #1A1A1A;
+    --text-muted: #666666;
+    --glass-bg: rgba(255, 255, 255, 0.8);
+    --glass-border: rgba(212, 175, 55, 0.2);
+}
+
+body {
+    background-color: var(--soft-white);
+    color: var(--text-dark);
+    font-family: 'Outfit', 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+/* Navbar */
+.navbar {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--glass-border);
+    padding: 1rem 0;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    color: var(--primary-blue) !important;
+}
+
+.navbar-brand span {
+    color: var(--accent-gold);
+}
+
+/* Cards */
+.card {
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 51, 102, 0.1);
+    border-color: var(--accent-gold);
+}
+
+.card-img-top {
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.card:hover .card-img-top {
+    transform: scale(1.05);
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--primary-blue);
+    border: none;
+    font-weight: 600;
+    padding: 0.6rem 1.5rem;
+    border-radius: 100px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-gold);
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+.btn-gold {
+    background-color: var(--accent-gold);
+    color: white;
+    border: none;
+    font-weight: 600;
+}
+
+.btn-gold:hover {
+    background-color: #B8860B;
+    color: white;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+/* Post Content */
+.post-content {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #333;
+}
+
+.post-header {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, #001f3f 100%);
+    color: white;
+    padding: 4rem 0;
+    margin-bottom: 3rem;
+    border-radius: 0 0 40px 40px;
+}
+
+.post-header .badge {
+    background-color: var(--accent-gold);
+    color: var(--primary-blue);
+}
+
+/* Comments */
+.comment-item {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    border-left: 4px solid var(--accent-gold);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+/* Glass UI */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    padding: 2rem;
+}
+
+/* Utility */
+.hidden {
+    display: none !important;
+}

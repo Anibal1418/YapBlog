@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YapBlog | CMS Premium</title>
+    <!-- 
+        ESTÉTICA Y TIPOGRAFÍA 
+        Se utiliza 'Outfit' para un look moderno y premium. 
+        Bootstrap gestiona el layout base, mientras que los iconos de bi-icons aportan la semántica visual.
+    -->
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 
+           SISTEMA DE DISEÑO IN-LINE (Premium Adjustments)
+           Propósito: Definir tokens visuales para el buscador, tarjetas doradas y reacciones dinámicas.
+        */
+        .search-container {
+            position: relative;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .search-container i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .search-container input {
+            padding-left: 35px;
+            border-radius: 100px;
+            border: 1px solid var(--glass-border);
+            transition: all 0.3s;
+        }
+
+        .search-container input:focus {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.1);
+        }
+
+        .nav-link.active {
+            color: var(--accent-gold) !important;
+            border-bottom: 2px solid var(--accent-gold);
+        }
+
+        .post-card-stat {
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--text-muted);
+        }
+
+        /* V23: Premium Gold Aesthetic */
+        .gold-premium-card {
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            border: 1px solid rgba(212, 175, 55, 0.2) !important;
+        }
+
+        .gold-gradient-bg {
+            background: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            color: #1e3a8a !important;
+        }
+
+        .gold-text {
+            color: #b38728 !important;
+        }
+
+        .gold-border {
+            border-color: #b38728 !important;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #bf953f, #b38728);
+            color: white;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(179, 135, 40, 0.4);
+            color: white;
+        }
+
+        /* V29: Tag Selection Styles */
+        .hidden-checkbox {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .tag-label {
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid var(--primary-blue);
+            background: white;
+            color: var(--primary-blue);
+            border-radius: 100px;
+            font-weight: 600;
+        }
+
+        .hidden-checkbox:checked+.tag-label {
+            background: var(--primary-blue);
+            color: white;
+            border-color: var(--primary-blue);
+            transform: scale(1.05);
+        }
+
+        /* V34: Reaction Bar Design */
+        .reaction-item {
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            user-select: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 100px;
+            background: rgba(0, 0, 0, 0.03);
+            border: 1px solid transparent;
+        }
+
+        .reaction-item:hover {
+            transform: scale(1.1);
+            background: rgba(0, 0, 0, 0.06);
+        }
+
+        .reaction-item.active {
+            background: var(--primary-blue);
+            color: white;
+            border-color: var(--primary-blue);
+        }
+
+        .reaction-item.active i {
+            color: white !important;
+        }
+
+        .reaction-icon {
+            font-size: 1.25rem;
+        }
+
+        .reaction-count {
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .reaction-like.active {
+            background: #0d6efd;
+            color: white;
+        }
+
+        .reaction-love.active {
+            background: #dc3545;
+            color: white;
+        }
+
+        .reaction-laugh.active {
+            background: #ffc107;
+            color: black;
+        }
+
+        .reaction-laugh.active i {
+            color: black !important;
+        }
+
+        .reaction-sad.active {
+            background: #6c757d;
+            color: white;
+        }
+
+        .reaction-angry.active {
+            background: #fd7e14;
+            color: white;
+        }
+
+        .reaction-dislike.active {
+            background: #212529;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <!-- Marca y Logo: Punto de retorno principal -->
+            <a class="navbar-brand fw-bold" href="#/home">
+                Yap<span>Blog</span>
+            </a>
+
+            <!-- BUSCADOR GLOBAL Y FILTRO DE ETIQUETAS
+                 Integrado en el Navbar para acceso rápido en cualquier vista.
+            -->
+            <!-- Search Bar + Tag Filter -->
+            <div class="search-container ms-lg-4 d-none d-lg-flex gap-2 align-items-center">
+                <div class="position-relative flex-grow-1">
+                    <i class="bi bi-search"></i>
+                    <input type="text" class="form-control" placeholder="Buscar historias..." id="search-input">
+                </div>
+                <select class="form-select border-0 bg-light rounded-pill shadow-sm" id="filter-tag-select"
+                    style="width: 200px; font-size: 0.85rem;">
+                    <option value="">Todas las etiquetas</option>
+                </select>
+            </div>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link fw-semibold" href="#/home">Explorar</a></li>
+                    <li class="nav-item" id="nav-item-create" style="display:none;"><a
+                            class="nav-link fw-semibold text-primary" href="#/create"><i
+                                class="bi bi-plus-circle me-1"></i>Crear</a></li>
+                    <li class="nav-item" id="nav-item-admin" style="display:none;"><a
+                            class="nav-link fw-semibold text-danger" href="#/admin"><i
+                                class="bi bi-shield-lock me-1"></i>Admin</a></li>
+                    <!-- NOTIFICACIONES: Campanita dinámica con badge de conteo -->
+                    <li class="nav-item dropdown px-3">
+                        <a class="nav-link position-relative" href="#" id="notif-dropdown" data-bs-toggle="dropdown">
+                            <i class="bi bi-bell-fill" style="color: var(--primary-blue)"></i>
+                            <span
+                                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger hidden"
+                                id="notif-badge">0</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0 p-0" id="notif-list"
+                            style="width: 320px; overflow: hidden; border-radius: 12px;">
+                            <li class="p-3 bg-light">
+                                <h6 class="m-0 fw-bold">Notificaciones</h6>
+                            </li>
+                            <div id="notif-items" style="max-height: 350px; overflow-y: auto;"></div>
+                            <li class="px-3 py-4 text-center text-muted small" id="notif-empty">No hay notificaciones
+                                nuevas
+                            </li>
+                        </ul>
+                    </li>
+                    <!-- SECCIÓN DE AUTENTICACIÓN: Se llena dinámicamente mediante app.updateAuthUI() -->
+                    <li class="nav-item" id="auth-section"></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENEDOR PRINCIPAL DE VISTAS (SPA)
+         YapBlog funciona como una Single Page Application. Solo un div .view está visible a la vez.
+    -->
+    <main class="container py-5" id="main-content">
+
+        <!-- VISTA DE EXPLORACIÓN (HOME/FEED)
+             Muestra el grid de historias y los controles de paginación.
+        -->
+        <!-- Feed View -->
+        <div id="view-home" class="view animate-fade-in">
+            <div class="text-center mb-5">
+                <h1 class="display-3 fw-bold mb-2">Descubre Historias <span
+                        style="color: var(--accent-gold)">Brillantes</span></h1>
+                <p class="text-muted fs-5">Contenido exclusivo de las mentes más creativas.</p>
+            </div>
+            <div class="row g-4 mb-4">
+                <div class="col-12 d-flex justify-content-end">
+                    <ul class="pagination pagination-sm m-0" id="pagination-container-top"></ul>
+                </div>
+            </div>
+            <div class="row g-4" id="posts-container"></div>
+            <!-- Pagination Controls -->
+            <nav aria-label="Page navigation" class="mt-5">
+                <ul class="pagination justify-content-center" id="pagination-container"></ul>
+            </nav>
+        </div>
+
+        <!-- VISTA DE LECTURA (POST DETAIL)
+             Propósito: Mostrar el contenido completo de una historia, sus reacciones y comentarios.
+        -->
+        <!-- Reading View -->
+        <div id="view-post" class="view hidden">
+            <div class="row justify-content-center">
+                <div class="col-lg-9">
+                    <a href="#/home" class="btn btn-link text-primary text-decoration-none fw-bold mb-4">
+                        <i class="bi bi-arrow-left-short fs-4 align-middle"></i> Volver a Explorar
+                    </a>
+                    <div class="glass-panel p-0 overflow-hidden mb-5 shadow-sm">
+                        <div class="p-5 text-center"
+                            style="background: linear-gradient(135deg, var(--primary-blue) 0%, #001f3f 100%); color: white;">
+                            <div class="mb-3" id="post-detail-tag-container">
+                                <!-- Las etiquetas se inyectan aquí como badges redondeados -->
+                            </div>
+                            <h1 class="display-4 fw-bold mb-4" id="post-detail-title"></h1>
+                            <div class="small fw-bold mb-0" id="post-detail-meta" style="color: rgba(255,255,255,0.9)">
+                            </div>
+                        </div>
+                        <!-- Post Cover Move: Below Title -->
+                        <div id="post-detail-cover-container" class="hidden overflow-hidden" style="max-height: 500px;">
+                            <img id="post-detail-cover" src="" class="w-100 h-100 object-fit-cover shadow-sm"
+                                alt="Portada">
+                        </div>
+                        <div class="p-5">
+                            <div class="post-content fs-5 lh-lg" id="post-detail-body" style="white-space: pre-wrap;">
+                            </div>
+                            <div class="mt-5 border-top pt-5">
+                                <!-- SISTEMA DE INTERACCIÓN (Votación y Emociones)
+                                     Dividido en dos filas para claridad visual (V36).
+                                -->
+                                <!-- Row 1: Voting (Like/Dislike) -->
+                                <div id="post-voting-container" class="d-flex gap-2 flex-wrap mb-3">
+                                    <!-- Los botones de Like/Dislike se inyectan dinámicamente -->
+                                </div>
+
+                                <!-- Row 2: Emotions -->
+                                <div id="post-reactions-container" class="d-flex gap-2 flex-wrap mb-4">
+                                    <!-- Las reacciones afectivas (Love, Laugh, etc) se inyectan aquí -->
+                                </div>
+
+                                <!-- ACCIONES SECUNDARIAS
+                                     Incluye Marcadores, Reportar y las opciones de edición para el autor.
+                                -->
+                                <!-- Row 2: Secondary Actions -->
+                                <div class="d-flex gap-2 flex-wrap align-items-center">
+                                    <button class="btn btn-outline-warning rounded-pill px-4" id="btn-bookmark-post">
+                                        <i class="bi bi-bookmark me-2" id="bookmark-icon"></i> <span
+                                            id="bookmark-text">Guardar</span>
+                                    </button>
+
+                                    <!-- Acciones del Autor: Solo visibles si el usuario es el dueño del post -->
+                                    <div id="author-actions" class="hidden d-flex gap-2">
+                                        <button class="btn btn-light border rounded-pill px-4 fw-bold"
+                                            id="btn-edit-post">
+                                            <i class="bi bi-pencil me-2"></i>Editar
+                                        </button>
+                                        <button class="btn btn-outline-danger rounded-pill px-4 fw-bold"
+                                            id="btn-delete-post">
+                                            <i class="bi bi-trash me-2"></i>Eliminar
+                                        </button>
+                                    </div>
+
+                                    <button class="btn btn-outline-secondary rounded-pill px-4 ms-auto"
+                                        id="btn-open-report">
+                                        <i class="bi bi-flag me-2"></i> Reportar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Comments Section -->
+                    <section class="mt-5">
+                        <div class="d-flex align-items-center mb-4">
+                            <h3 class="fw-bold m-0 text-primary">Conversación</h3>
+                            <span class="badge bg-light text-dark ms-3 fs-6 px-3 py-2 rounded-pill shadow-sm"
+                                id="comment-count-badge">0</span>
+                        </div>
+                        <div class="card border-0 shadow-sm mb-5" id="comment-form-panel">
+                            <div class="card-body p-4">
+                                <h6 class="fw-bold mb-3">Únete a la discusión</h6>
+                                <textarea class="form-control border-light bg-light p-3 mb-3"
+                                    placeholder="¿Qué opinas sobre esto?" id="comment-text-input" rows="3"
+                                    style="border-radius: 12px;"></textarea>
+                                <div class="text-end">
+                                    <button class="btn btn-primary px-5 rounded-pill shadow-sm"
+                                        id="btn-submit-comment">Publicar Comentario</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="comments-display-list"></div>
+                    </section>
+                </div>
+            </div>
+        </div>
+
+        <!-- VISTA DE CREACIÓN: Formulario para nuevos posts con selección de etiquetas por checkbox -->
+        <!-- Create Post View -->
+        <div id="view-create" class="view hidden">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="glass-panel shadow-sm p-5">
+                        <h2 class="display-6 fw-bold mb-4 text-primary" id="create-post-title">Crea tu Obra Maestra</h2>
+                        <form id="create-post-form-element">
+                            <div class="mb-4">
+                                <label class="form-label fw-bold small text-uppercase tracking-wider">Título de la
+                                    Historia</label>
+                                <input type="text" class="form-control form-control-lg border-0 bg-light"
+                                    id="input-create-title" placeholder="Un título cautivador..." required
+                                    style="border-radius: 12px;">
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label fw-bold small text-uppercase tracking-wider">URL de Imagen de
+                                    Portada</label>
+                                <input type="url" class="form-control border-0 bg-light" id="input-create-image"
+                                    placeholder="https://unsplash.com/source..." style="border-radius: 12px;">
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label fw-bold small text-uppercase tracking-wider">Resumen
+                                    Corto</label>
+                                <textarea class="form-control border-0 bg-light" id="input-create-summary" rows="2"
+                                    placeholder="Cuéntales a los lectores de qué trata esto..."
+                                    style="border-radius: 12px;"></textarea>
+                            </div>
+                            <div class="mb-5">
+                                <label class="form-label fw-bold small text-uppercase tracking-wider">Tu
+                                    Historia</label>
+                                <textarea class="form-control border-0 bg-light" id="input-create-body" rows="12"
+                                    placeholder="Escribe con pasión..." required
+                                    style="border-radius: 12px;"></textarea>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label fw-bold small text-uppercase tracking-wider">Etiquetas</label>
+                                <div id="create-tags-container" class="d-flex flex-wrap gap-2 p-3 bg-light rounded-4">
+                                    <!-- Los checkboxes de etiquetas se generan aquí dinámicamente -->
+                                </div>
+                            </div>
+                            <div class="d-flex gap-3">
+                                <a href="#/home" class="btn btn-light rounded-pill px-4 fw-bold">Descartar</a>
+                                <button type="submit"
+                                    class="btn btn-primary rounded-pill px-5 ms-auto fw-bold shadow-sm">Publicar en el
+                                    Feed</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Edit Post View (Dedicated) -->
+        <div id="view-edit" class="view hidden">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="glass-panel shadow-sm p-5">
+                        <h2 class="display-6 fw-bold mb-4 text-primary">Perfecciona tu Obra</h2>
+                        <form id="edit-post-form-element">
+                            <div class="mb-4">
+                                <label class="form-label fw-bold small text-uppercase tracking-wider">Título de la
+                                    Historia</label>
+                                <input type="text" class="form-control form-control-lg border-0 bg-light"
+                                    id="input-edit-title" placeholder="Un título cautivador..." required
+                                    style="border-radius: 12px;">
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label fw-bold small text-uppercase tracking-wider">URL de Imagen de
+                                    Portada</label>
+                                <input type="url" class="form-control border-0 bg-light" id="input-edit-image"
+                                    placeholder="https://unsplash.com/source..." style="border-radius: 12px;">
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label fw-bold small text-uppercase tracking-wider">Resumen
+                                    Corto</label>
+                                <textarea class="form-control border-0 bg-light" id="input-edit-summary" rows="2"
+                                    placeholder="Cuéntales a los lectores de qué trata esto..."
+                                    style="border-radius: 12px;"></textarea>
+                            </div>
+                            <div class="mb-5">
+                                <label class="form-label fw-bold small text-uppercase tracking-wider">Tu
+                                    Historia</label>
+                                <textarea class="form-control border-0 bg-light" id="input-edit-body" rows="12"
+                                    placeholder="Escribe con pasión..." required
+                                    style="border-radius: 12px;"></textarea>
+                            </div>
+                            <div class="mb-5">
+                                <label class="form-label fw-bold small text-uppercase tracking-wider">Etiquetas</label>
+                                <div id="edit-tags-container" class="d-flex flex-wrap gap-2 p-3 bg-light rounded-4">
+                                    <!-- Dynamic Checkboxes -->
+                                </div>
+                            </div>
+                            <div class="d-flex gap-3">
+                                <a href="#/home" class="btn btn-light rounded-pill px-4 fw-bold">Descartar Cambios</a>
+                                <button type="submit"
+                                    class="btn btn-primary rounded-pill px-5 ms-auto fw-bold shadow-sm">Guardar
+                                    Edición</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VISTA DE PERFIL: Información del usuario, estadísticas y lista de marcadores (V25/V28.2) -->
+        <!-- Profile View -->
+        <div id="view-profile" class="view hidden">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="glass-panel py-5 px-4 text-center shadow-sm">
+                        <div class="mb-4 d-flex justify-content-center">
+                            <div class="gold-gradient-bg p-1 rounded-circle shadow-lg"
+                                style="width: 150px; height: 150px;">
+                                <div id="profile-view-avatar"
+                                    class="w-100 h-100 rounded-circle d-flex align-items-center justify-content-center bg-white text-primary"
+                                    style="background-size: cover; background-position: center; font-size: 3.5rem; font-weight: 700;">
+                                    ?
+                                </div>
+                            </div>
+                        </div>
+                        <h2 class="fw-bold mb-1 d-flex align-items-center justify-content-center gap-2">
+                            <span id="profile-view-name">Nombre de Usuario</span>
+                            <i class="bi bi-patch-check-fill gold-text fs-4" id="profile-verified-icon"
+                                title="Verificado"></i>
+                        </h2>
+                        <p class="text-muted mb-1 fs-5" id="profile-view-email">correo@ejemplo.com</p>
+                        <p class="text-muted mb-4 small italic" id="profile-view-bio">Tu biografía aparecerá aquí...</p>
+
+                        <div class="mb-5 d-flex justify-content-center gap-3">
+                            <button class="btn btn-gold rounded-pill px-4 fw-bold shadow-sm" data-bs-toggle="modal"
+                                data-bs-target="#editProfileModal">
+                                <i class="bi bi-pencil-square me-2"></i>Editar Perfil
+                            </button>
+                        </div>
+                        <div class="row g-3 mb-5 justify-content-center">
+                            <div class="col-6">
+                                <div class="p-3 bg-light rounded-4">
+                                    <div class="small text-muted mb-1">Historias Publicadas</div>
+                                    <div class="h4 fw-bold m-0" id="profile-stat-posts">0</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="w-100 my-5 opacity-10">
+
+                        <div class="text-start">
+                            <h4 class="fw-bold mb-4 text-primary px-3"><i
+                                    class="bi bi-bookmark-star me-2 gold-text"></i>Historias Guardadas</h4>
+                            <div id="bookmarks-container" class="row g-3">
+                                <!-- Los marcadores se inyectan como cards horizontales compactas -->
+                                <div class="col-12 text-center py-5 text-muted opacity-50">
+                                    <i class="bi bi-journal-bookmark fs-1 d-block mb-3"></i>
+                                    Aún no has guardado ninguna historia.
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VISTA DE ADMINISTRACIÓN: Portal de control para moderadores (V19/V23) -->
+        <!-- Admin Moderation View -->
+        <div id="view-admin" class="view hidden">
+            <div class="d-flex justify-content-between align-items-center mb-5">
+                <div>
+                    <h1 class="display-5 fw-bold text-primary">Portal de Moderación</h1>
+                    <p class="text-muted">Revisa y gestiona los reportes de la comunidad.</p>
+                </div>
+                <div class="badge bg-danger rounded-pill px-4 py-2 fs-6 shadow-sm"><i
+                        class="bi bi-shield-lock me-2"></i>Modo Admin</div>
+            </div>
+
+            <div class="glass-panel p-4 shadow-sm mb-4">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="border-0 px-3">Fecha</th>
+                                <th class="border-0 px-3">Contenido Reportado</th>
+                                <th class="border-0 px-3">Motivo</th>
+                                <th class="border-0 px-3">Informante</th>
+                                <th class="border-0 px-3">Estado</th>
+                                <th class="border-0 px-3 text-center">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-reports-list">
+                            <!-- Los reportes se cargan dinámicamente como filas de tabla -->
+                            <tr>
+                                <td colspan="6" class="text-center py-5">
+                                    <div class="spinner-border text-primary"></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="py-5 bg-white border-top">
+        <div class="container text-center">
+            <div class="mb-4">
+                <a class="navbar-brand fw-bold fs-3" href="#/home">Yap<span>Blog</span></a>
+            </div>
+            <p class="text-muted small">&copy; 2024 YapBlog Premium. Diseñado con Excelencia Profesional.</p>
+        </div>
+    </footer>
+
+    <!-- MODALES GLOBALES
+         Utilizados para procesos críticos sin recargar la página: Login, Reportes, Confirmaciones y Estados.
+    -->
+    <!-- Modal de Autenticación Selectiva -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 24px;">
+                <div class="modal-body p-5">
+                    <div class="text-center mb-4">
+                        <div class="bg-light p-3 rounded-circle d-inline-block mb-3 shadow-sm">
+                            <i class="bi bi-shield-lock-fill fs-1 text-primary"></i>
+                        </div>
+                        <h2 class="fw-bold">Portal de Acceso</h2>
+                        <p class="text-muted">Entra al espacio premium seleccionando tu perfil.</p>
+                    </div>
+                    <!-- Puntos de entrada para los perfiles de demostración -->
+                    <div class="d-grid gap-3">
+                        <button class="btn btn-danger py-3 rounded-pill fw-bold shadow-sm"
+                            onclick="app.login('admin@yapblog.com')">Entrar como Admin</button>
+                        <button class="btn btn-primary py-3 rounded-pill fw-bold shadow-sm"
+                            onclick="app.login('author@yapblog.com')">Entrar como Autor</button>
+                        <button class="btn btn-outline-primary py-3 rounded-pill fw-bold"
+                            onclick="app.login('reader@yapblog.com')">Entrar como Lector</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="reportModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 20px;">
+                <div class="modal-header border-0 pb-0 pt-4 px-4">
+                    <h5 class="modal-title fw-bold text-primary">Reportar Contenido</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="text-muted small mb-4">Ayúdanos a mantener YapBlog seguro. Cuéntanos por qué estás
+                        reportando esta historia.</p>
+                    <form id="report-form">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small">Razón</label>
+                            <select class="form-select border-0 bg-light" id="report-reason" required
+                                style="border-radius: 10px;">
+                                <option value="" selected disabled>Selecciona una razón...</option>
+                                <option value="Spam">Spam</option>
+                                <option value="Harassment">Acoso</option>
+                                <option value="Hate">Discurso de Odio</option>
+                                <option value="Violence">Violencia</option>
+                                <option value="NSFW">Inapropiado / NSFW</option>
+                                <option value="Other">Otro</option>
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label fw-bold small">Detalles Adicionales</label>
+                            <textarea class="form-control border-0 bg-light" id="report-details" rows="3"
+                                placeholder="Proporciona más contexto..." style="border-radius: 10px;"></textarea>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary rounded-pill py-2 fw-bold"
+                                id="btn-submit-report">Enviar Reporte</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="reportSuccessModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 20px;">
+                <div class="modal-body p-5 text-center">
+                    <div class="mb-4">
+                        <i class="bi bi-check-circle-fill text-success" style="font-size: 4rem;"></i>
+                    </div>
+                    <h3 class="fw-bold mb-3">Reporte Recibido</h3>
+                    <p class="text-muted mb-4">Nuestro equipo de moderación ha sido notificado y revisará el contenido
+                        en breve. Gracias por cuidar de YapBlog.</p>
+                    <button type="button" class="btn btn-primary rounded-pill px-5"
+                        data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Detail Modal -->
+    <div class="modal fade" id="reportDetailModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 20px;">
+                <div class="modal-header border-0 p-4 pb-0">
+                    <h5 class="fw-bold m-0 text-primary">Investigación de Reporte</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="mb-4">
+                        <label class="small text-muted fw-bold mb-2">ID de Contenido Objetivo</label>
+                        <div class="p-2 bg-light rounded font-monospace small" id="report-detail-target-id"
+                            style="font-size: 0.7rem;"></div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="small text-muted fw-bold mb-2">Razón</label>
+                        <div><span class="badge bg-warning-subtle text-warning border border-warning"
+                                id="report-detail-reason"></span></div>
+                    </div>
+                    <div class="mb-0">
+                        <label class="small text-muted fw-bold mb-2">Comentarios del Usuario</label>
+                        <div class="p-4 bg-light rounded-4 lh-lg" id="report-detail-comments"></div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 p-4 pt-0">
+                    <button type="button" class="btn btn-light rounded-pill px-4"
+                        data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Post Delete Confirmation Modal -->
+    <div class="modal fade" id="deleteConfirmModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 20px;">
+                <div class="modal-body p-4 text-center">
+                    <div class="mb-3">
+                        <i class="bi bi-trash3-fill text-danger display-4"></i>
+                    </div>
+                    <h5 class="fw-bold mb-3">¿Eliminar Historia?</h5>
+                    <p class="text-muted small mb-4">Esta acción es permanente y no se puede deshacer.</p>
+                    <div class="d-grid gap-2">
+                        <button type="button" class="btn btn-danger py-2 rounded-pill fw-bold"
+                            id="btn-delete-post-final">Eliminar Historia</button>
+                        <button type="button" class="btn btn-light py-2 rounded-pill fw-bold"
+                            data-bs-dismiss="modal">Cancelar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Moderation Confirmation Modal -->
+    <div class="modal fade" id="moderationConfirmModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 20px;">
+                <div class="modal-body p-4 text-center">
+                    <div class="mb-3" id="mod-confirm-icon">
+                        <i class="bi bi-exclamation-triangle-fill text-danger display-4"></i>
+                    </div>
+                    <h5 class="fw-bold mb-3" id="mod-confirm-title">Confirmar Acción</h5>
+                    <p class="text-muted small mb-4" id="mod-confirm-text">¿Estás seguro de que deseas proceder con esta
+                        acción de moderación?</p>
+                    <div class="d-grid gap-2">
+                        <button type="button" class="btn btn-danger py-2 rounded-pill fw-bold"
+                            id="btn-mod-confirm-yes">Confirmar Acción</button>
+                        <button type="button" class="btn btn-light py-2 rounded-pill fw-bold"
+                            data-bs-dismiss="modal">Cancelar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js" type="module"></script>
+
+    <!-- Global Status Modal -->
+    <div class="modal fade" id="statusModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 24px;">
+                <div class="modal-body text-center p-5">
+                    <div id="status-icon" class="mb-4 d-flex justify-content-center">
+                        <!-- Dynamic Icon -->
+                    </div>
+                    <h3 id="status-title" class="fw-bold mb-3">Aviso</h3>
+                    <p id="status-message" class="text-muted mb-4 fs-5"></p>
+                    <button type="button" class="btn btn-primary rounded-pill px-5 py-3 fw-bold w-100"
+                        data-bs-dismiss="modal">Continuar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal fade" id="editProfileModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 20px;">
+                <div class="modal-header border-0 p-4 pb-0">
+                    <h5 class="fw-bold m-0 text-primary">Editar Perfil</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4 text-start">
+                    <div class="mb-3">
+                        <label class="small fw-bold text-muted mb-2">Nombre Público</label>
+                        <input type="text" class="form-control border-0 bg-light" id="input-profile-name"
+                            placeholder="Ingresa tu nombre..." style="border-radius: 12px;">
+                    </div>
+                    <div class="mb-3">
+                        <label class="small fw-bold text-muted mb-2">Correo Electrónico</label>
+                        <input type="email" class="form-control border-0 bg-light" id="input-profile-email"
+                            placeholder="tu@correo.com" style="border-radius: 12px;">
+                    </div>
+                    <div class="mb-3">
+                        <label class="small fw-bold text-muted mb-2">Resumen Corto (Bio)</label>
+                        <textarea class="form-control border-0 bg-light" id="input-profile-bio"
+                            placeholder="Cuéntanos un poco sobre ti..." rows="3"
+                            style="border-radius: 12px;"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="small fw-bold text-muted mb-2">Foto de Perfil (URL)</label>
+                        <input type="url" class="form-control border-0 bg-light" id="input-profile-avatar"
+                            placeholder="https://ejemplo.com/mifoto.jpg" style="border-radius: 12px;">
+                    </div>
+                    <div class="d-grid mt-4">
+                        <button class="btn btn-primary rounded-pill py-3 fw-bold shadow-sm" id="btn-save-profile">
+                            Actualizar Identidad
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

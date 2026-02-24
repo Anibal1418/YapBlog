@@ -1,0 +1,77 @@
+{
+  "Version": 1,
+  "Hash": "fw8DcWN6U9mFZzRN89J5oMQy5Ru++0RnjCpR4f5B0Yg=",
+  "Source": "YapBlogApi",
+  "BasePath": "_content/YapBlogApi",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "YapBlogApi\\wwwroot",
+      "Source": "YapBlogApi",
+      "ContentRoot": "C:\\Users\\munoz\\OneDrive\\Documentos\\UNIBE\\YapBlog\\YapBlogApi\\wwwroot\\",
+      "BasePath": "_content/YapBlogApi",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "C:\\Users\\munoz\\OneDrive\\Documentos\\UNIBE\\YapBlog\\YapBlogApi\\wwwroot\\app.js",
+      "SourceId": "YapBlogApi",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\munoz\\OneDrive\\Documentos\\UNIBE\\YapBlog\\YapBlogApi\\wwwroot\\",
+      "BasePath": "_content/YapBlogApi",
+      "RelativePath": "app.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\app.js"
+    },
+    {
+      "Identity": "C:\\Users\\munoz\\OneDrive\\Documentos\\UNIBE\\YapBlog\\YapBlogApi\\wwwroot\\index.html",
+      "SourceId": "YapBlogApi",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\munoz\\OneDrive\\Documentos\\UNIBE\\YapBlog\\YapBlogApi\\wwwroot\\",
+      "BasePath": "_content/YapBlogApi",
+      "RelativePath": "index.html",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\index.html"
+    },
+    {
+      "Identity": "C:\\Users\\munoz\\OneDrive\\Documentos\\UNIBE\\YapBlog\\YapBlogApi\\wwwroot\\style.css",
+      "SourceId": "YapBlogApi",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\munoz\\OneDrive\\Documentos\\UNIBE\\YapBlog\\YapBlogApi\\wwwroot\\",
+      "BasePath": "_content/YapBlogApi",
+      "RelativePath": "style.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\style.css"
+    }
+  ]
+}
